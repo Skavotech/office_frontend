@@ -36,8 +36,13 @@ if (!configuredApiUrl && !hostSpecificApiUrl && !import.meta.env.DEV) {
   throw new Error("VITE_API_URL must be configured for production.");
 }
 
+const normalizeApiUrl = (url) => {
+  const normalizedUrl = url.replace(/\/+$/, "");
+  return /\/api$/i.test(normalizedUrl) ? normalizedUrl : `${normalizedUrl}/api`;
+};
+
 export const API_URL = hostSpecificApiUrl
   ? resolveLocalApiUrl(hostSpecificApiUrl)
   : configuredApiUrl
-    ? configuredApiUrl.replace(/\/+$/, "")
+    ? normalizeApiUrl(configuredApiUrl)
     : resolveLocalApiUrl();
